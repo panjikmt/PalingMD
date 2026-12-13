@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SyntaxDefinition name="Markdown" xmlns="http://icsharpcode.net/sharpdevelop/syntaxdefinition/2008">
+
+  <Color name="Heading"      fontWeight="bold" foreground="#0550AE" />
+  <Color name="Bold"         fontWeight="bold" />
+  <Color name="Italic"      fontStyle="italic" foreground="#3F6212" />
+  <Color name="Code"         foreground="#953800" background="#EFF1F3" />
+  <Color name="Fence"        foreground="#1F2328" />
+  <Color name="Quote"        foreground="#57606A" fontStyle="italic" />
+  <Color name="Link"         foreground="#0969DA" />
+  <Color name="Image"        foreground="#116329" />
+  <Color name="Marker"       foreground="#8250DF" fontWeight="bold" />
+  <Color name="Escape"       foreground="#CF222E" />
+  <Color name="Hr"           foreground="#8C959F" />
+  <Color name="TableRow"     foreground="#8250DF" />
+  <Color name="HtmlTag"      foreground="#116329" />
+  <Color name="FootnoteRef"  foreground="#8250DF" />
+
+  <RuleSet>
+    <!-- Fenced code blocks first so backticks inside them are not styled as inline code -->
+    <Span color="Fence" multiline="true">
+      <Begin>```</Begin>
+      <End>```</End>
+    </Span>
+    <Span color="Fence" multiline="true">
+      <Begin>~~~</Begin>
+      <End>~~~</End>
+    </Span>
+
+    <!-- Headings (whole line) -->
+    <Rule color="Heading">^\#{1,6}(\s.*)?$</Rule>
+    <!-- Setext h2 underline -->
+    <Rule color="Heading">^\s*=+\s*$</Rule>
+
+    <!-- Horizontal rule -->
+    <Rule color="Hr">^\s*(-{3,}|\*{3,}|_{3,})\s*$</Rule>
+
+    <!-- Escaped characters (before emphasis so \* is not treated as italic) -->
+    <Rule color="Escape">\\[`*_{}\[\]()#+\-.!|~^&gt;&lt;]</Rule>
+
+    <!-- Images before links (images are links prefixed with !) -->
+    <Rule color="Image">!\[[^\]\n]*\]\([^)\n]*\)</Rule>
+    <Rule color="Link">\[[^\]\n]*\]\([^)\n]*\)</Rule>
+    <Rule color="Link">\[[^\]\n]*\]\[[^\]\n]*\]</Rule>
+    <Rule color="Link">&lt;https?://[^&gt;\n]+&gt;</Rule>
+
+    <!-- Inline code: double backtick pair first, then single -->
+    <Span color="Code"><Begin>``</Begin><End>``</End></Span>
+    <Span color="Code"><Begin>`</Begin><End>`</End></Span>
+
+    <!-- Emphasis -->
+    <Span color="Bold" multiline="true"><Begin>\*\*</Begin><End>\*\*</End></Span>
+    <Span color="Bold" multiline="true"><Begin>__</Begin><End>__</End></Span>
+    <Span color="Italic"><Begin>(?&lt;!\*)\*(?!\*)</Begin><End>\*</End></Span>
+    <Span color="Italic"><Begin>(?&lt;!_)[^\\]_(?!_)</Begin><End>_</End></Span>
+
+    <!-- Line-level markers -->
+    <Rule color="Quote">^(\s*)&gt;.*$</Rule>
+    <Rule color="Marker">^\s*(\*|\+|-)\s\[[ xX]\]</Rule>
+    <Rule color="Marker">^\s*(\*|\+|-)\s</Rule>
+    <Rule color="Marker">^\s*\d+\.\s</Rule>
+    <Rule color="FootnoteRef">\[\^[^\]\s]+\]</Rule>
+    <Rule color="FootnoteRef">^\[\^[^\]\s]+\]:.*$</Rule>
+
+    <!-- Tables -->
+    <Rule color="TableRow">^\|.*\|?\s*$</Rule>
+
+    <!-- HTML tags -->
+    <Rule color="HtmlTag">&lt;/?[A-Za-z][^&gt;\n]*&gt;</Rule>
+  </RuleSet>
+</SyntaxDefinition>

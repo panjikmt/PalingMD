@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>PalingMD</RootNamespace>
+    <AssemblyName>PalingMD</AssemblyName>
+    <ApplicationIcon>Assets\PalingMD.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>PalingMD</Product>
+    <Description>PalingMD - a fast, offline Markdown editor with live preview, flowcharts and tables.</Description>
+    <Company>PalingMD</Company>
+    <Copyright>© 2026 PalingMD</Copyright>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WebView2 hosts the live preview (Edge/Chromium based, preinstalled on Windows 10/11) -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />
+    <!-- AvalonEdit is the text editor component (line numbers, search, markdown highlighting) -->
+    <PackageReference Include="AvalonEdit" Version="6.3.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Markdown.xshd" />
+    <EmbeddedResource Include="Resources\Preview\**\*" />
+    <!-- App icon used as pack URI in MainWindow.xaml -->
+    <Resource Include="Assets\PalingMD.ico" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,283 @@
+/* PalingMD preview styles — clean, GitHub-like typography.
+   All rules target .markdown-body so exported HTML files look identical. */
+
+:root { color-scheme: light; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+}
+
+body {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+}
+
+.markdown-body {
+  box-sizing: border-box;
+  padding: 22px 28px 64px 28px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #1F2328;
+  word-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+.markdown-body * {
+  box-sizing: border-box;
+}
+
+/* ---------- headings ---------- */
+.markdown-body h1, .markdown-body h2, .markdown-body h3,
+.markdown-body h4, .markdown-body h5, .markdown-body h6 {
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 26px 0 12px 0;
+  color: #1F2328;
+}
+
+.markdown-body h1:first-child, .markdown-body h2:first-child { margin-top: 4px; }
+
+.markdown-body h1 { font-size: 2em; padding-bottom: .34em; border-bottom: 1px solid #D0D7DE; }
+.markdown-body h2 { font-size: 1.5em; padding-bottom: .3em; border-bottom: 1px solid #D0D7DE; }
+.markdown-body h3 { font-size: 1.26em; }
+.markdown-body h4 { font-size: 1.06em; }
+.markdown-body h5 { font-size: 0.95em; }
+.markdown-body h6 { font-size: 0.9em; color: #59636E; }
+
+/* ---------- text basics ---------- */
+.markdown-body p { margin: 0 0 14px 0; }
+
+.markdown-body a { color: #0969DA; text-decoration: none; }
+.markdown-body a:hover { text-decoration: underline; }
+
+.markdown-body strong { font-weight: 640; color: #1F2328; }
+
+.markdown-body mark {
+  background: #FFF8C5;
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.markdown-body ins { text-decoration: underline; }
+.markdown-body del { color: #6E7781; }
+.markdown-body sub, .markdown-body sup { font-size: 0.72em; }
+
+.markdown-body hr {
+  height: 1px;
+  border: 0;
+  background: #D8DEE4;
+  margin: 26px 0;
+}
+
+/* ---------- lists ---------- */
+.markdown-body ul, .markdown-body ol {
+  margin: 0 0 14px 0;
+  padding-left: 2em;
+}
+
+.markdown-body li { margin: 3px 0; }
+.markdown-body li > p { margin: 0; }
+
+.markdown-body li.task-list-item { list-style-type: none; }
+.markdown-body li.task-list-item .task-list-item-checkbox {
+  margin: 0 .5em .18em -1.4em;
+  vertical-align: middle;
+  accent-color: #1A7F37;
+}
+
+.markdown-body ul ul, .markdown-body ol ol,
+.markdown-body ul ol, .markdown-body ol ul { margin-bottom: 0; }
+
+/* ---------- blockquotes ---------- */
+.markdown-body blockquote {
+  margin: 0 0 14px 0;
+  padding: 2px 0 2px 18px;
+  border-left: 4px solid #D0D7DE;
+  color: #59636E;
+}
+
+.markdown-body blockquote > :first-child { margin-top: 0; }
+.markdown-body blockquote > :last-child { margin-bottom: 0; }
+
+/* GitHub-style alerts (> [!NOTE] ...) */
+.markdown-body .alert {
+  border: 1px solid #D0D7DE;
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin: 0 0 14px 0;
+  color: #1F2328;
+  background: #F6F8FA;
+}
+
+.markdown-body .alert > p { margin: 0; }
+
+.markdown-body .alert-note      { border-left-color: #0969DA; background: #DDF4FF; }
+.markdown-body .alert-tip       { border-left-color: #1A7F37; background: #DAFBE1; }
+.markdown-body .alert-important { border-left-color: #8250DF; background: #FBEFFF; }
+.markdown-body .alert-warning   { border-left-color: #9A6700; background: #FFF8C5; }
+.markdown-body .alert-caution   { border-left-color: #CF222E; background: #FFEBE9; }
+
+/* ::: containers */
+.markdown-body .callout {
+  border: 1px solid #D0D7DE;
+  border-radius: 8px;
+  background: #F6F8FA;
+  padding: 10px 16px;
+  margin: 0 0 14px 0;
+}
+
+.markdown-body .callout-title {
+  font-weight: 620;
+  font-size: 0.92em;
+  margin-bottom: 4px;
+  color: #424A53;
+}
+
+.markdown-body .callout p:last-child { margin-bottom: 0; }
+
+/* ---------- code ---------- */
+.markdown-body code,
+.markdown-body pre,
+.markdown-body kbd,
+.markdown-body samp {
+  font-family: Consolas, "Cascadia Mono", "Cascadia Code", Menlo, monospace;
+  font-size: 0.92em;
+}
+
+.markdown-body code {
+  background: #EFF1F3;
+  border-radius: 6px;
+  padding: .2em .4em;
+  color: #1F2328;
+}
+
+.markdown-body pre {
+  background: #F6F8FA;
+  border: 1px solid #D0D7DE;
+  border-radius: 8px;
+  padding: 13px 15px;
+  overflow: auto;
+  line-height: 1.5;
+  margin: 0 0 14px 0;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 1em;
+}
+
+.markdown-body pre > code { display: block; }
+
+.markdown-body kbd {
+  background: #F6F8FA;
+  border: 1px solid #AFB8C1;
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.85em;
+}
+
+/* ---------- tables ---------- */
+.markdown-body table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  margin: 0 0 14px 0;
+}
+
+.markdown-body th, .markdown-body td {
+  border: 1px solid #D0D7DE;
+  padding: 7px 13px;
+}
+
+.markdown-body th {
+  background: #F6F8FA;
+  font-weight: 640;
+}
+
+.markdown-body img { max-width: 100%; height: auto; border-radius: 6px; }
+
+/* ---------- footnotes ---------- */
+.markdown-body .footnotes {
+  margin-top: 34px;
+  font-size: 0.88em;
+  color: #424A53;
+}
+
+.markdown-body .footnotes hr.footnote-sep { margin: 14px 0; }
+
+/* ---------- definition lists ---------- */
+.markdown-body dl { margin: 0 0 14px 0; }
+.markdown-body dt { font-weight: 640; margin-top: 10px; }
+.markdown-body dd { margin: 2px 0 6px 24px; }
+
+/* ---------- table of contents ---------- */
+.markdown-body .toc {
+  border: 1px solid #D0D7DE;
+  border-radius: 8px;
+  background: #F6F8FA;
+  padding: 12px 20px;
+  margin: 0 0 16px 0;
+}
+
+.markdown-body .toc-title {
+  font-weight: 640;
+  margin-bottom: 6px;
+  font-size: 0.95em;
+  color: #424A53;
+}
+
+.markdown-body .toc ul { margin: 0; padding-left: 6px; }
+.markdown-body .toc li { margin: 2px 0; }
+
+/* ---------- diagrams ---------- */
+.markdown-body .mermaid {
+  text-align: center;
+  margin: 6px 0 18px 0;
+  min-height: 20px;
+}
+
+.markdown-body .mermaid svg { max-width: 100% !important; height: auto; }
+
+.markdown-body .mermaid.diagram-error {
+  display: block;
+  text-align: left;
+  white-space: pre-wrap;
+  font-family: Consolas, monospace;
+  font-size: 0.9em;
+  color: #CF222E;
+  background: #FFEBE9;
+  border: 1px dashed #FF818266;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.markdown-body .mermaid.diagram-error::before {
+  content: "\26A0 Diagram error \2014 check the Mermaid syntax:\A";
+  font-family: "Segoe UI", sans-serif;
+  font-weight: 620;
+  color: #82071E;
+  white-space: pre;
+}
+
+/* ---------- misc ---------- */
+.markdown-body .emoji { font-size: 1.05em; }
+
+::selection { background: #B6D7FF88; }
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-thumb { background: #C6CDD5; border-radius: 8px; border: 3px solid #fff; }
+::-webkit-scrollbar-thumb:hover { background: #9AA4AF; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media print {
+  .markdown-body { padding: 0; font-size: 12px; }
+  body { background: #fff; }
+}

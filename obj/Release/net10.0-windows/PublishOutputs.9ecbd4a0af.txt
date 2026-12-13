@@ -1,0 +1,15 @@
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\PalingMD.exe
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\runtimes\win-x86\native\WebView2Loader.dll
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\runtimes\win-x64\native\WebView2Loader.dll
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\runtimes\win-arm64\native\WebView2Loader.dll
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\PalingMD.dll
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\PalingMD.deps.json
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\PalingMD.runtimeconfig.json
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\PalingMD.pdb
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\ICSharpCode.AvalonEdit.dll
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\Microsoft.Web.WebView2.Core.dll
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\Microsoft.Web.WebView2.WinForms.dll
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\Microsoft.Web.WebView2.Wpf.dll
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\Microsoft.Web.WebView2.Core.xml
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\Microsoft.Web.WebView2.WinForms.xml
+D:\Project\PalingMd\PalingMD\bin\Release\net10.0-windows\publish\Microsoft.Web.WebView2.Wpf.xml
