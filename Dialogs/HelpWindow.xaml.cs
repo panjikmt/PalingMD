@@ -59,6 +59,7 @@ public partial class HelpWindow : Window
             Group("View & tools"),
             K("Find / replace", "Ctrl+F / Ctrl+H"),
             K("Cycle Edit → Split → Preview", "Ctrl+Shift+P"),
+            K("Toggle toolbar Icon Only / Icon + Text", "Ctrl+Shift+L"),
             K("Undo / redo", "Ctrl+Z / Ctrl+Y"),
         };
 

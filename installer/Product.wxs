@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PalingMD installer (WiX v4+/v7 syntax).
+  Wraps the self-contained single-file publish output (one PalingMD.exe,
+  .NET runtime included - no prerequisites on the target PC besides the
+  Microsoft Edge WebView2 runtime, which PalingMD handles gracefully).
+  Build (see installer\Build-Installer.ps1):
+    dotnet publish -c Release -r win-x64 (self-contained, single file)
+      to installer\publish-single, then dotnet build PalingMD.wixproj
+      (WiX SDK project; UI extension via PackageReference)
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="PalingMD" Manufacturer="PalingMD" Version="1.0.0.0"
+           UpgradeCode="B16BAA23-00B1-49DD-AECD-827517F074DE"
+           Language="1033" Scope="perMachine" Compressed="true">
+
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of PalingMD is already installed. Uninstall it first, then run this installer again." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- Full installer UI (Welcome -> InstallDir -> progress -> Finish).
+         Without this the MSI shows only a progress bar and closes on completion. -->
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+
+    <Icon Id="app.ico" SourceFile="..\Assets\PalingMD.ico" />
+    <Property Id="ARPPRODUCTICON" Value="app.ico" />
+
+    <!-- perMachine package: default install to C:\Program Files\PalingMD
+         (the user can still change it in the InstallDir dialog; admin/UAC required) -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="PalingMD" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppProgramMenuDir" Name="PalingMD" />
+    </StandardDirectory>
+
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Component Id="MainExecutable" Guid="*">
+        <File Id="PalingMDExe" Name="PalingMD.exe" Source="publish-single\PalingMD.exe" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <!-- .md file association, machine-wide (HKLM). The app also registers the
+         same association per-user at runtime (FileAssociation.cs, HKCU).
+         Owned by the installer so uninstall removes it; otherwise
+         double-clicking a .md after uninstall would point at the deleted
+         exe and fail with a Windows "cannot find" error. -->
+    <Component Id="FileAssocExt" Guid="*">
+      <RegistryValue Root="HKLM" Key="Software\Classes\.md" Type="string" Value="PalingMD.md" KeyPath="yes" />
+    </Component>
+    <Component Id="FileAssocProgId" Guid="*">
+      <RegistryValue Root="HKLM" Key="Software\Classes\PalingMD.md" Type="string" Value="PalingMD Markdown Document" KeyPath="yes" />
+    </Component>
+    <Component Id="FileAssocIcon" Guid="*">
+      <RegistryValue Root="HKLM" Key="Software\Classes\PalingMD.md\DefaultIcon" Type="string" Value="[INSTALLFOLDER]PalingMD.exe,0" KeyPath="yes" />
+    </Component>
+    <Component Id="FileAssocOpenCommand" Guid="*">
+      <RegistryValue Root="HKLM" Key="Software\Classes\PalingMD.md\shell\open\command" Type="string"
+                     Value="&quot;[INSTALLFOLDER]PalingMD.exe&quot; &quot;%1&quot;" KeyPath="yes" />
+    </Component>
+
+    <DirectoryRef Id="AppProgramMenuDir">
+      <Component Id="StartMenuShortcut" Guid="*">
+        <!-- HKCU keypath is required for shortcut components (ICE38/43/57) -->
+        <RegistryValue Root="HKCU" Key="Software\PalingMD" Name="StartMenuShortcut" Type="string" Value="1" KeyPath="yes" />
+        <Shortcut Id="StartMenuShortcutLink" Name="PalingMD" Description="PalingMD - Markdown editor with live preview"
+                  Target="[INSTALLFOLDER]PalingMD.exe" WorkingDirectory="INSTALLFOLDER" Advertise="no" />
+        <RemoveFolder Id="RemoveAppProgramMenuDir" Directory="AppProgramMenuDir" On="uninstall" />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="Main" Title="PalingMD" Level="1">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="FileAssocExt" />
+      <ComponentRef Id="FileAssocProgId" />
+      <ComponentRef Id="FileAssocIcon" />
+      <ComponentRef Id="FileAssocOpenCommand" />
+    </Feature>
+  </Package>
+</Wix>

@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -40,6 +41,7 @@ public partial class MainWindow : Window
     private ScrollViewer _editorScroll;
     private Stream _lastResourceStream;
     private bool _headingGuard;
+    private bool _iconOnlyToolbar;
 
     public MainWindow()
     {
@@ -59,6 +61,10 @@ public partial class MainWindow : Window
         _renderTimer.Tick += (s, e) => { _renderTimer.Stop(); RenderPreview(); };
 
         DocTabs.ItemsSource = _tabs;
+
+        // Restore the toolbar mode chosen last time (default: Icon + Text)
+        // and set the matching tooltips.
+        ApplyToolbarMode(LoadToolbarMode(), save: false);
 
         // Register PalingMD as the default handler for .md files (HKCU, best effort).
         FileAssociation.EnsureRegistered();
@@ -88,6 +94,13 @@ public partial class MainWindow : Window
         {
             NewDocument(SampleContent.Welcome);
         }
+
+        // Initial view depends on how the app was launched:
+        // double-clicking a .md in File Explorer passes the file path as a
+        // command-line argument (openFile != null) -> start in Preview, so the
+        // rendered document is what the user sees first.
+        // Launching PalingMD.exe manually (no file argument) -> start in Split.
+        SetView(openFile != null ? 2 : 1);
 
         _ = InitializePreviewAsync();
     }
@@ -778,6 +791,103 @@ public partial class MainWindow : Window
     //  VIEW / FIND / HELP
     // =====================================================================
 
+    // =====================================================================
+    //  TOOLBAR MODE (Icon Only / Icon + Text)
+    // =====================================================================
+    // A toolbar item is any ButtonBase in the toolbar panels whose Tag holds
+    // its short description and whose content is a vertical StackPanel
+    // { icon, label }. Icon Only collapses the label and makes the tooltip
+    // "feature name" + description; Icon + Text shows the label under the
+    // icon and the tooltip is just the description. The mode switcher
+    // radios have neither a Tag nor that content shape, so they (and the
+    // heading ComboBox, which always shows text) are left untouched.
+
+    private void ToolbarMode_Click(object sender, RoutedEventArgs e)
+        => ApplyToolbarMode(ReferenceEquals(sender, ToolbarIconOnly), save: true);
+
+    private void ToggleToolbarMode() => ApplyToolbarMode(!_iconOnlyToolbar, save: true);
+
+    private void ApplyToolbarMode(bool iconOnly, bool save)
+    {
+        _iconOnlyToolbar = iconOnly;
+        ToolbarIconOnly.IsChecked = iconOnly;
+        ToolbarIconText.IsChecked = !iconOnly;
+
+        foreach (var (item, name, description, label) in ToolbarItems())
+        {
+            label.Visibility = iconOnly ? Visibility.Collapsed : Visibility.Visible;
+            item.Padding = iconOnly ? new Thickness(9, 8, 9, 8) : new Thickness(7, 4, 7, 4);
+            item.MinWidth = iconOnly ? 42 : 52;
+            item.ToolTip = iconOnly ? IconOnlyToolTip(name, description) : description;
+        }
+        if (save) SaveToolbarMode(iconOnly);
+    }
+
+    /// <summary>Rich tooltip for Icon Only mode: bold feature name over its short description.</summary>
+    private static ToolTip IconOnlyToolTip(string name, string description)
+    {
+        var panel = new StackPanel();
+        panel.Children.Add(new TextBlock { Text = name, FontWeight = FontWeights.Bold, FontSize = 13 });
+        panel.Children.Add(new TextBlock
+        {
+            Text = description,
+            Margin = new Thickness(0, 2, 0, 0),
+            MaxWidth = 280,
+            TextWrapping = TextWrapping.Wrap
+        });
+        return new ToolTip { Content = panel };
+    }
+
+    private IEnumerable<(ButtonBase Item, string Name, string Description, TextBlock Label)> ToolbarItems()
+    {
+        foreach (var root in new DependencyObject[] { ToolbarPanel, ToolbarRightPanel })
+        foreach (var el in Descendants(root))
+        {
+            if (!(el is ButtonBase item)) continue;
+            if (!(item.Tag is string description) || string.IsNullOrWhiteSpace(description)) continue;
+            if (!(item.Content is StackPanel panel) || panel.Children.Count < 2) continue;
+            if (!(panel.Children[1] is TextBlock label)) continue;
+            yield return (item, label.Text, description, label);
+        }
+    }
+
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
+    {
+        int count = VisualTreeHelper.GetChildrenCount(root);
+        for (int i = 0; i < count; i++)
+        {
+            var child = VisualTreeHelper.GetChild(root, i);
+            yield return child;
+            foreach (var descendant in Descendants(child))
+                yield return descendant;
+        }
+    }
+
+    // Persisted next to the WebView2 cache: %LocalAppData%\PalingMD\toolbar-mode.txt
+    private static string ToolbarModePath => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "PalingMD", "toolbar-mode.txt");
+
+    private bool LoadToolbarMode()
+    {
+        try
+        {
+            return File.Exists(ToolbarModePath) &&
+                   File.ReadAllText(ToolbarModePath).Trim() == "icon";
+        }
+        catch { return false; }
+    }
+
+    private static void SaveToolbarMode(bool iconOnly)
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(ToolbarModePath));
+            File.WriteAllText(ToolbarModePath, iconOnly ? "icon" : "text");
+        }
+        catch { /* remembering the mode is best-effort */ }
+    }
+
     private void Find_Click(object sender, RoutedEventArgs e)
     {
         Editor.Focus();
@@ -805,14 +915,17 @@ public partial class MainWindow : Window
         else mode = 0;
         int next = (mode + 1) % 3;
         SetView(next);
-        if (next == 0) ViewEdit.IsChecked = true;
-        else if (next == 1) ViewSplit.IsChecked = true;
-        else ViewPreview.IsChecked = true;
     }
 
     /// <param name="mode">0 = editor only, 1 = split, 2 = preview only.</param>
     private void SetView(int mode)
     {
+        // Keep the toolbar radio buttons in sync with the actual layout,
+        // whoever requested the mode (button click, Ctrl+Shift+P, startup).
+        if (mode == 0) ViewEdit.IsChecked = true;
+        else if (mode == 1) ViewSplit.IsChecked = true;
+        else ViewPreview.IsChecked = true;
+
         switch (mode)
         {
             case 0:
@@ -883,6 +996,7 @@ public partial class MainWindow : Window
             case Key.R: if (shift) { InsertBlockMd("---"); e.Handled = true; } break;
             case Key.M: if (shift) { InsertBlockMd("[TOC]"); e.Handled = true; } break;
             case Key.F: Editor.Focus(); _searchPanel?.Open(); e.Handled = true; break;
+            case Key.L: if (shift) { ToggleToolbarMode(); e.Handled = true; } break; // Ctrl+Shift+L: Icon Only <-> Icon + Text
 
             // ---- headings (Ctrl+1..6, Ctrl+0 = body) ----
             case Key.D1: if (!shift) { ApplyHeading(1); e.Handled = true; } break;
@@ -951,8 +1065,13 @@ public partial class MainWindow : Window
     {
         _editorScroll = FindDescendant<ScrollViewer>(Editor);
         if (_editorScroll != null) _editorScroll.ScrollChanged += EditorScrollChanged;
-        Editor.Focus();
-        Editor.TextArea.Caret.BringCaretToView();
+        // In Preview-only mode (launched by double-clicking a file) the editor
+        // column is hidden, so don't steal focus to it.
+        if (ViewPreview.IsChecked != true)
+        {
+            Editor.Focus();
+            Editor.TextArea.Caret.BringCaretToView();
+        }
     }
 
     private void EditorScrollChanged(object sender, ScrollChangedEventArgs e)

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Project\\PalingMd\\PalingMD\\PalingMD.csproj": {}
+    "D:\\Project\\GitHub\\PalingMD\\PalingMD.csproj": {}
   },
   "projects": {
-    "D:\\Project\\PalingMd\\PalingMD\\PalingMD.csproj": {
+    "D:\\Project\\GitHub\\PalingMD\\PalingMD.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Project\\PalingMd\\PalingMD\\PalingMD.csproj",
+        "projectUniqueName": "D:\\Project\\GitHub\\PalingMD\\PalingMD.csproj",
         "projectName": "PalingMD",
-        "projectPath": "D:\\Project\\PalingMd\\PalingMD\\PalingMD.csproj",
+        "projectPath": "D:\\Project\\GitHub\\PalingMD\\PalingMD.csproj",
         "packagesPath": "C:\\Users\\DEV\\.nuget\\packages\\",
-        "outputPath": "D:\\Project\\PalingMd\\PalingMD\\obj\\",
+        "outputPath": "D:\\Project\\GitHub\\PalingMD\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\DEV\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -50,6 +50,12 @@
               "target": "Package",
               "version": "[6.3.*, )"
             },
+            "Microsoft.NET.ILLink.Tasks": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.15, )",
+              "autoReferenced": true
+            },
             "Microsoft.Web.WebView2": {
               "target": "Package",
               "version": "[1.0.*, )"
@@ -66,6 +72,20 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
+              "version": "[10.0.15, 10.0.15]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Runtime.win-x64",
+              "version": "[10.0.15, 10.0.15]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
+              "version": "[10.0.15, 10.0.15]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
@@ -365,6 +385,11 @@
             "System.Xml.XPath": "(,4.3.32767]",
             "System.Xml.XPath.XDocument": "(,5.0.32767]"
           }
+        }
+      },
+      "runtimes": {
+        "win-x64": {
+          "#import": []
         }
       }
     }

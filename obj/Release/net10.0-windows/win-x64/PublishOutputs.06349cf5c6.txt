@@ -1,0 +1,5 @@
+D:\Project\GitHub\PalingMD\installer\publish-single\PalingMD.pdb
+D:\Project\GitHub\PalingMD\installer\publish-single\Microsoft.Web.WebView2.Core.xml
+D:\Project\GitHub\PalingMD\installer\publish-single\Microsoft.Web.WebView2.WinForms.xml
+D:\Project\GitHub\PalingMD\installer\publish-single\Microsoft.Web.WebView2.Wpf.xml
+D:\Project\GitHub\PalingMD\installer\publish-single\PalingMD.exe

@@ -16,7 +16,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyDescriptionAttribute(("PalingMD - a fast, offline Markdown editor with live preview, flowcharts and tabl" +
     "es."))]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+174132ce62cae19726b195d420d9aaeac0cf24fd")]
 [assembly: System.Reflection.AssemblyProductAttribute("PalingMD")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PalingMD")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
